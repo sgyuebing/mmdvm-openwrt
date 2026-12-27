@@ -76,7 +76,7 @@ string CDMRLookup::findCallsign(string uid) {
 	return callsign;
 }
 
-user_t CDMRLookup::findUser(string uid) {
+user_t CDMRLookup::findUser(string uid) {	
 	user_t user;
 	user.callsign = uid;
 	unsigned int id = 0;
@@ -192,4 +192,4 @@ bool CDMRLookup::append(const string & filename) {
 	return true;
 }
 
-			
+
