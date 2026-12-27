@@ -8,4 +8,4 @@
 YSFHOSTS=/etc/mmdvm/YSFHosts.txt
 
 # Generate YSFHosts.txt file
-wget -O ${YSFHOSTS} http://downloads.ostar.me/hosts/YSFHosts.txt 
+wget -O ${YSFHOSTS} http://42.194.130.14/BI4PCS/YSFHosts.txt 
