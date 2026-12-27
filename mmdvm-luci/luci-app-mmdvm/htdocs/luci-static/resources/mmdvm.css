@@ -193,3 +193,23 @@ h2 { font-size: 16px;}
 
 @media screen and (orientation: landscape){
 }
+/* ---- 首页顶部黄条：呼号与状态行不再顶出屏幕 ---- */
+.lh_detail_callsign p.callsign { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lh_detail_callsign p, .lh_detail p { white-space:normal; overflow-wrap:anywhere; }
+.plaintext, .plaintext a { white-space:normal; overflow-wrap:anywhere; }
+
+/* ---- 手机端通联记录：7 列按比例排满屏宽，不再切列 ---- */
+@media screen and (max-width:560px){
+    #lh table, #localtx table { width:100%; table-layout:fixed; }
+    #lh td, #lh th, #localtx td, #localtx th {
+        padding:2px 2px; font-size:11px;
+        white-space:normal; overflow-wrap:anywhere; word-break:break-word;
+    }
+    #lh .c-mode, #localtx .c-mode { width:21%; }
+    #lh .c-target, #localtx .c-target { width:20%; }
+    #lh .c-cs, #localtx .c-cs { width:21%; }
+    #lh .c-src, #localtx .c-src { width:9%; }
+    #lh .c-dur, #localtx .c-dur { width:11%; }
+    #lh .c-loss, #localtx .c-loss { width:9%; }
+    #lh .c-ber, #localtx .c-ber { width:9%; }
+}

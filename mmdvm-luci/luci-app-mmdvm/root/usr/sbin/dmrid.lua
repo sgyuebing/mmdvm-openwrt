@@ -337,7 +337,7 @@ local function get_lastheard()
         if #lh >= 100 then
             break
         end
-        local key = headlist[i].callsign .. "@" .. headlist[i].mode
+        local key = tostring(headlist[i].callsign) .. "@" .. tostring(headlist[i].mode)
         if calls[key] == nil then
             calls[key] = true
             table.insert(lh, headlist[i])
@@ -348,7 +348,11 @@ end
 
 local function get_lh(req, msg)
    local result = {}
-   result.lh = get_lastheard()
+   local ok, list = pcall(get_lastheard)
+   if not ok or type(list) ~= "table" then
+        list = {}
+   end
+   result.lh = list
    result.limit = 25
    conn:reply(req, result)
 end
