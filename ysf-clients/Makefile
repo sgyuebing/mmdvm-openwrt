@@ -8,7 +8,7 @@ include $(TOPDIR)/rules.mk
 PKG_NAME:=ysf-clients
 PKG_REV:=4eadb0a
 PKG_VERSION:=1.2.0
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
 PKG_SOURCE_URL:=https://github.com/g4klx/YSFClients.git
@@ -27,10 +27,11 @@ define Package/${PKG_NAME}
 	TITLE:=MMDVM YSFClients
 	URL:=$(PKG_SOURCE_URL)
 	DEPENDS:=+libpthread +libstdcpp
+	CONFLICTS:=ysfreflector
 endef
 
 define Package/${PKG_NAME}/description
-System Fusion network servers, including gateway and parrot.
+System Fusion network servers, including YSFReflector, YSFGateway and YSFParrot.
 endef
 
 TARGET_CFLAGS += -std=c++0x -DOPENWRT=1
@@ -46,11 +47,13 @@ define Package/${PKG_NAME}/install
 	$(INSTALL_DIR) $(1)/usr/sbin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/YSFGateway/YSFGateway $(1)/usr/sbin/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/YSFParrot/YSFParrot $(1)/usr/sbin/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/YSFReflector/YSFReflector $(1)/usr/sbin/
 	$(CP) -a files/* $(1)/
 endef
 
 define Package/${PKG_NAME}/conffiles
 /etc/YSFGateway.ini
+/etc/YSFReflector.ini
 endef
 
 # define Package/${PKG_NAME}/postinst
